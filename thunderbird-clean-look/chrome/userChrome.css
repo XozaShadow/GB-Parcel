@@ -1,0 +1,153 @@
+/* Thunderbird clean look for Thunderbird 162 and newer.
+   Keeps the built-in Dark theme; only softens colours, rounds selection/hover,
+   quiets borders, and adds a little folder-row spacing. Message bodies are
+   untouched. Remove this file (and user.js) to go back to the stock look. */
+
+/* 1. Palette: calm neutral dark greys and one soft blue accent.
+   Custom properties carry !important because userChrome declarations otherwise
+   lose to Thunderbird's own stylesheets. Everything below sits in one dark-only
+   block, so a light theme stays stock. */
+:root {
+  --clean-bg: #1b1c1f;          /* main background */
+  --clean-sidebar: #202124;     /* folder pane and spaces bar */
+  --clean-raised: #26272b;      /* cards, inputs */
+  --clean-border: #2e3035;      /* quiet separators */
+  --clean-hover: #2a2c31;       /* hover */
+  --clean-accent: #6aa9e9;      /* soft blue accent */
+  --clean-accent-soft: #2b3d55; /* selected row / folder */
+  --clean-text: #e4e5e8;
+  --clean-text-muted: #a3a6ad;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --layout-background-0: var(--clean-bg) !important;
+    --layout-background-1: var(--clean-sidebar) !important;
+    --sidebar-background-color: var(--clean-sidebar) !important;
+    --sidebar-border-color: var(--clean-border) !important;
+    --layout-border-0: var(--clean-border) !important;
+    --selected-item-color: var(--clean-accent) !important;
+    --button-primary-background-color: #3d6fa8 !important;
+    --button-primary-hover-background-color: #477cb8 !important;
+    --button-primary-active-background-color: #35608f !important;
+
+    /* Folder pane rows: rounded selection/hover in the soft accent. */
+    --list-container-background-hover: var(--clean-hover) !important;
+    --list-container-border-hover: transparent !important;
+    --list-container-background-selected: #272a30 !important;
+    --list-container-border-selected: transparent !important;
+    --list-container-background-selected-current: #272a30 !important;
+    --list-container-border-selected-current: transparent !important;
+    --list-container-background-selected-focused: var(--clean-accent-soft) !important;
+    --list-container-border-selected-focused: transparent !important;
+    --list-container-background-selected-current-focused: var(--clean-accent-soft) !important;
+    --list-container-border-selected-current-focused: #4d7fb8 !important;
+
+    /* Message cards: quiet border, soft accent when selected. */
+    --tree-card-background: var(--clean-raised) !important;
+    --tree-card-border: var(--clean-border) !important;
+    --tree-card-border-hover: #454850 !important;
+    --tree-card-background-selected: var(--clean-accent-soft) !important;
+    --tree-card-background-selected-current: var(--clean-accent-soft) !important;
+    --tree-card-border-selected: #4d7fb8 !important;
+    /* Card view draws the selected card with the "unfocused" colours even while
+       the list has focus, so give those the same soft accent. */
+    --tree-card-background-selected-unfocused: var(--clean-accent-soft) !important;
+    --tree-card-background-selected-current-unfocused: var(--clean-accent-soft) !important;
+    --tree-card-background-selected-current-unfocused-hover: #314663 !important;
+    --tree-card-border-selected-unfocused: #4d7fb8 !important;
+    --tree-card-border-focus: var(--clean-accent) !important;
+    --listbox-hover: var(--clean-hover) !important;
+    --listbox-border-radius: 8px !important;
+  }
+
+  /* 2. Toolbar: simpler, flatter. Buttons lose their outlines until hovered. */
+  unified-toolbar {
+    border-block-end-color: var(--clean-border) !important;
+  }
+  #unifiedToolbar .unified-toolbar-button,
+  #unifiedToolbar .toolbar-button {
+    border-color: transparent !important;
+    background-color: transparent !important;
+    border-radius: 7px !important;
+  }
+  #unifiedToolbar .unified-toolbar-button:hover,
+  #unifiedToolbar .toolbar-button:hover {
+    background-color: var(--clean-hover) !important;
+  }
+  #searchInput,
+  #quickFilter,
+  .gloda-search input {
+    border-radius: 8px !important;
+  }
+
+  /* 3. Folder pane: slightly rounder rows and a little more spacing. */
+  #folderTree .container {
+    border-radius: 7px !important;
+  }
+  #folderTree li[role="treeitem"] > .container {
+    margin-block: 1px;
+    padding-block: 2px;
+  }
+
+  /* 4. Message cards: rounder corners and a little breathing room. */
+  .card-layout {
+    padding-inline: 6px !important;
+  }
+  .card-layout .card-container {
+    border-radius: 8px !important;
+  }
+
+  /* 5. Pane splitters: thin, quiet lines. */
+  splitter,
+  hr.splitter {
+    border-color: var(--clean-border) !important;
+  }
+}
+
+/* 6. Table view (single-line rows).
+   Dark only, like everything above. Row height is left to Thunderbird's own
+   density calculation (Default density: about 27px at font size 14), because
+   the virtualized list positions rows from that value. Card rules above stay,
+   so Card view still looks right if switched back. */
+@media (prefers-color-scheme: dark) {
+  /* Selected row: soft blue instead of the bright accent fill. */
+  #threadTree [is="tree-view-table-body"] > tr.table-layout.selected,
+  #threadTree [is="tree-view-table-body"]:is(:focus, :focus-within) > tr.table-layout.selected {
+    background-color: var(--clean-accent-soft) !important;
+    color: var(--clean-text) !important;
+  }
+
+  /* Hover: quiet grey. */
+  #threadTree [is="tree-view-table-body"] > tr.table-layout:hover:not(.selected) {
+    background-color: var(--clean-hover) !important;
+  }
+
+  /* Unread rows: clearly bold. */
+  #threadTree [is="tree-view-table-body"] > tr.table-layout[data-properties~="unread"] {
+    font-weight: 700 !important;
+  }
+
+  /* Column header: quiet, with a soft divider instead of a strong line. */
+  #threadTree thead[is="tree-view-table-header"] th {
+    background-color: var(--clean-bg) !important;
+    color: var(--clean-text-muted) !important;
+  }
+  #threadTree thead[is="tree-view-table-header"]::after {
+    border-block-end-color: var(--clean-border) !important;
+  }
+}
+
+/* 7. Short dates in the single-line list.
+   The date text breaks before the year, and only the first line is shown.
+   Hovering the date still shows the full date and time. */
+#threadTree [is="tree-view-table-body"] > tr.table-layout > td.datecol-column {
+  display: block !important;
+  box-sizing: border-box !important;
+  max-inline-size: none !important;
+  inline-size: 100% !important;
+  overflow: hidden !important;
+  white-space: normal !important;
+  line-height: 27px !important;
+  max-block-size: 27px !important;
+}
