@@ -1,0 +1,54 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+.Python
+.venv/
+venv/
+env/
+ENV/
+
+# Packaging / tooling
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Editors and OS
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+
+# Local Thunderbird leftovers and installer output
+*.msf
+*.msf.bak
+xulstore.json
+prefs.js
+user.js.bak
+*.default-release/
+CleanLookBackups/
+thunderbird-clean-look-backup*/
+*.log
+
+# Secrets and local overrides
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
